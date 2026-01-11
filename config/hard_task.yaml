@@ -1,0 +1,29 @@
+clustering:
+  methods:
+  - kmeans
+  - hierarchical
+  - dbscan
+  n_clusters: 12
+data:
+  audio_dir: data/audio/
+  duration: 30
+  feature_type: mfcc
+  max_files: 1000
+  sample_rate: 22050
+evaluation:
+  metrics:
+  - silhouette
+  - calinski_harabasz
+  - davies_bouldin
+  - ari
+  - nmi
+model:
+  beta: 4.0
+  latent_dim: 64
+  type: beta
+training:
+  batch_size: 32
+  epochs: 5
+  learning_rate: 0.0001
+  save_interval: 10
+  seed: 42

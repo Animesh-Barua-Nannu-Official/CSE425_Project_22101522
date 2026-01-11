@@ -1,0 +1,25 @@
+clustering:
+  methods:
+  - kmeans
+  - hierarchical
+  n_clusters: 10
+data:
+  audio_dir: data/audio/
+  duration: 30
+  feature_type: mfcc
+  max_files: 1000
+  sample_rate: 22050
+evaluation:
+  metrics:
+  - silhouette
+  - calinski_harabasz
+  - davies_bouldin
+model:
+  latent_dim: 64
+  type: conv
+training:
+  batch_size: 16
+  epochs: 5
+  learning_rate: 0.0001
+  save_interval: 10
+  seed: 42

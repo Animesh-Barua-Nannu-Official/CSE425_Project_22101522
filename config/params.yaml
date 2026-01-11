@@ -1,0 +1,41 @@
+# Data configuration
+data:
+  audio_dir: "data/audio/"
+  sample_rate: 22050
+  duration: 30
+  max_files: 1000
+  feature_type: "mfcc" # mfcc, melspectrogram, or raw
+
+# Model configuration
+model:
+  type: "basic" # basic, conv, beta, multimodal
+  latent_dim: 32
+  hidden_dims: [128, 64]
+  beta: 4.0 # for Beta-VAE
+  audio_dim: 1280 # for multimodal
+  lyrics_dim: 300 # for multimodal
+
+# Training configuration
+training:
+  epochs: 100
+  batch_size: 32
+  learning_rate: 0.001
+  seed: 42
+  save_interval: 10
+
+# Clustering configuration
+clustering:
+  n_clusters: 8
+  methods: ["kmeans", "hierarchical", "dbscan", "gmm"]
+
+# Evaluation configuration
+evaluation:
+  metrics:
+    [
+      "silhouette",
+      "calinski_harabasz",
+      "davies_bouldin",
+      "ari",
+      "nmi",
+      "purity",
+    ]
